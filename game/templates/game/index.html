@@ -1,0 +1,931 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="LEFT・CENTER・RIGHTの3地点から攻撃と防御を選び、CPUの作戦を読む短時間対戦ゲームです。"
+    >
+
+    <title>
+        そこ、守ります？
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'game/css/style.css' %}"
+    >
+</head>
+
+
+<body>
+
+    <main class="game-container">
+
+
+        <!-- =========================
+             TITLE SCREEN
+        ========================== -->
+
+        <section
+            id="title-screen"
+            class="screen title-screen"
+        >
+
+            <div class="title-content">
+
+                <h1>
+                    そこ、守ります？
+                </h1>
+
+                <p class="game-subtitle">
+                    攻める場所、読まれてます。
+                </p>
+
+
+                <div class="title-gates">
+
+                    <div class="title-gate">
+                        <span>
+                            LEFT
+                        </span>
+                    </div>
+
+                    <div class="title-gate">
+                        <span>
+                            CENTER
+                        </span>
+                    </div>
+
+                    <div class="title-gate">
+                        <span>
+                            RIGHT
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="title-introduction">
+
+                    <p>
+                        LEFT・CENTER・RIGHT。
+                    </p>
+
+                    <p>
+                        3つのゲートから、
+                        攻撃する場所と守る場所を選択。
+                    </p>
+
+                    <p>
+                        作戦はCPUと同時公開されます。
+                    </p>
+
+                </div>
+
+
+                <!-- 基本ルール -->
+
+                <section class="title-rule-section">
+
+                    <p class="section-label">
+                        HOW TO PLAY
+                    </p>
+
+                    <h2>
+                        攻めて、守って、相手を読む。
+                    </h2>
+
+
+                    <div class="title-rule-list">
+
+
+                        <div class="title-rule-item">
+
+                            <span class="rule-number">
+                                01
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    ATTACK
+                                </h3>
+
+                                <p>
+                                    相手のLEFT・CENTER・RIGHTから、
+                                    攻撃する場所を1つ選びます。
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="title-rule-item">
+
+                            <span class="rule-number">
+                                02
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    GUARD
+                                </h3>
+
+                                <p>
+                                    自分の3つのゲートから、
+                                    守る場所を1つ選びます。
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="title-rule-item">
+
+                            <span class="rule-number">
+                                03
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    同時公開
+                                </h3>
+
+                                <p>
+                                    YOUとCPUの作戦を同時に公開。
+                                    相手が守っていない場所へ
+                                    攻撃できればPOINT獲得です。
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 読み合い -->
+
+                <section class="title-strategy-section">
+
+                    <p class="section-label">
+                        MIND GAME
+                    </p>
+
+                    <h2>
+                        CPUは、
+                        あなたのクセを見ています。
+                    </h2>
+
+                    <p>
+                        LEFTを何度も攻める。
+                        BLOCKされたら次は場所を変える。
+                        攻撃された場所を次に守る。
+                    </p>
+
+                    <p>
+                        ROUNDを重ねるほど、
+                        そんな行動のクセが
+                        CPUに読まれるかもしれません。
+                    </p>
+
+                    <p class="strategy-emphasis">
+                        CPUを読む。
+                        <br>
+                        CPUに読まれる。
+                        <br>
+                        そして、裏をかく。
+                    </p>
+
+                </section>
+
+
+                <!-- SPECIAL -->
+
+                <section class="title-special-section">
+
+                    <p class="section-label">
+                        SPECIAL ROUND
+                    </p>
+
+                    <h2>
+                        7ROUNDの途中で、
+                        ルールが変わる。
+                    </h2>
+
+
+                    <div class="title-special-rules">
+
+
+                        <!-- DOUBLE ATTACK -->
+
+                        <div class="title-special double-attack">
+
+                            <p class="special-name">
+                                DOUBLE ATTACK
+                            </p>
+
+                            <h3>
+                                攻撃成功で
+                                2 POINT
+                            </h3>
+
+                            <p>
+                                このROUNDだけ、
+                                攻撃成功時のPOINTが2倍。
+                            </p>
+
+                            <p>
+                                自分の攻撃を通しながら、
+                                CPUの2POINTを防げるか。
+                            </p>
+
+                        </div>
+
+
+                        <!-- LOCKED GATE -->
+
+                        <div class="title-special locked-gate">
+
+                            <p class="special-name">
+                                LOCKED GATE
+                            </p>
+
+                            <h3>
+                                1つのゲートが閉鎖
+                            </h3>
+
+                            <p>
+                                LOCKされたゲートは、
+                                ATTACKにもGUARDにも使えません。
+                            </p>
+
+                            <p>
+                                残された2地点だけで、
+                                CPUとの読み合いに挑みます。
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- GOAL -->
+
+                <section class="title-goal-section">
+
+                    <p class="section-label">
+                        GOAL
+                    </p>
+
+                    <h2>
+                        全7ROUND。
+                    </h2>
+
+                    <p>
+                        通常の攻撃成功は
+                        1 POINT。
+                    </p>
+
+                    <p>
+                        7ROUND終了時、
+                        POINTが多い方の勝利です。
+                    </p>
+
+                </section>
+
+
+                <div class="title-start-area">
+
+                    <p>
+                        作戦は、同時公開。
+                    </p>
+
+                    <strong>
+                        CPUの次の一手を読めますか？
+                    </strong>
+
+                    <button
+                        id="start-button"
+                        class="start-button"
+                        type="button"
+                    >
+                        GAME START
+                    </button>
+
+                </div>
+
+
+                <!-- ポータル -->
+
+                <div class="portal-link-section">
+
+                    <p>
+                        ほかのゲームも5分で遊べます
+                    </p>
+
+                    <a
+                        href="https://five-minute-games-10zm.onrender.com/"
+                        class="portal-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        🎮 ほかの5分ゲームを見る
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             GAME SCREEN
+        ========================== -->
+
+        <section
+            id="game-screen"
+            class="screen game-screen"
+            hidden
+        >
+
+
+            <!-- HEADER -->
+
+            <header class="game-header">
+
+                <h1>
+                    そこ、守ります？
+                </h1>
+
+                <p>
+                    攻める場所、読まれてます。
+                </p>
+
+            </header>
+
+
+            <!-- STATUS -->
+
+            <section class="status-panel">
+
+                <div class="round-status">
+
+                    <span>
+                        ROUND
+                    </span>
+
+                    <strong id="round-number">
+                        1 / 7
+                    </strong>
+
+                </div>
+
+
+                <div class="score-board">
+
+                    <div class="score-item you-score">
+
+                        <span>
+                            YOU
+                        </span>
+
+                        <strong id="player-score">
+                            0
+                        </strong>
+
+                        <small>
+                            POINT
+                        </small>
+
+                    </div>
+
+
+                    <div class="score-separator">
+                        VS
+                    </div>
+
+
+                    <div class="score-item cpu-score">
+
+                        <span>
+                            CPU
+                        </span>
+
+                        <strong id="cpu-score">
+                            0
+                        </strong>
+
+                        <small>
+                            POINT
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ROUND TYPE -->
+
+            <section
+                id="round-info"
+                class="round-info normal"
+            >
+
+                <p
+                    id="round-type"
+                    class="round-type"
+                >
+                    NORMAL ROUND
+                </p>
+
+                <p
+                    id="round-rule"
+                    class="round-rule"
+                >
+                    攻撃成功で 1 POINT
+                </p>
+
+            </section>
+
+
+            <!-- CPU FORTRESS -->
+
+            <section class="fortress cpu-fortress">
+
+                <div class="area-heading">
+
+                    <div>
+
+                        <p class="area-label">
+                            OPPONENT
+                        </p>
+
+                        <h2>
+                            CPU
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        ATTACK TARGET
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="cpu-gates"
+                    class="gate-row cpu-gates"
+                >
+
+                    <div
+                        class="gate cpu-gate"
+                        data-gate="left"
+                    >
+                        LEFT
+                    </div>
+
+                    <div
+                        class="gate cpu-gate"
+                        data-gate="center"
+                    >
+                        CENTER
+                    </div>
+
+                    <div
+                        class="gate cpu-gate"
+                        data-gate="right"
+                    >
+                        RIGHT
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- BATTLE FIELD -->
+
+            <section class="battle-field">
+
+                <div class="battle-plan">
+
+                    <div class="battle-plan-side">
+
+                        <p>
+                            YOU
+                        </p>
+
+                        <div>
+
+                            ATTACK
+
+                            <strong id="player-attack-display">
+                                ?
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            GUARD
+
+                            <strong id="player-guard-display">
+                                ?
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="battle-vs">
+                        VS
+                    </div>
+
+
+                    <div class="battle-plan-side">
+
+                        <p>
+                            CPU
+                        </p>
+
+                        <div>
+
+                            ATTACK
+
+                            <strong id="cpu-attack-display">
+                                ?
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            GUARD
+
+                            <strong id="cpu-guard-display">
+                                ?
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p
+                    id="battle-message"
+                    class="battle-message"
+                    aria-live="polite"
+                >
+                    攻撃する場所を選んでください。
+                </p>
+
+
+                <!-- ROUND RESULT -->
+
+                <div
+                    id="round-result-panel"
+                    class="round-result-panel"
+                    hidden
+                >
+
+                    <p
+                        id="round-result-title"
+                        class="round-result-title"
+                    >
+                        PERFECT!
+                    </p>
+
+                    <p
+                        id="round-result-message"
+                        class="round-result-message"
+                    >
+                        攻撃成功 ＆ 防御成功
+                    </p>
+
+                    <p
+                        id="round-result-point"
+                        class="round-result-point"
+                    >
+                        +1 POINT
+                    </p>
+
+                    <button
+                        id="next-round-button"
+                        class="next-round-button"
+                        type="button"
+                    >
+                        次のROUNDへ
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PLAYER ACTION -->
+
+            <div id="player-action-area">
+
+
+                <!-- ATTACK -->
+
+                <section class="action-panel attack-panel">
+
+                    <p class="area-label">
+                        ATTACK
+                    </p>
+
+                    <h2>
+                        どこを攻撃する？
+                    </h2>
+
+
+                    <div
+                        id="attack-buttons"
+                        class="gate-choice-row"
+                    >
+
+                        <button
+                            class="gate-choice attack-choice"
+                            type="button"
+                            data-gate="left"
+                        >
+                            LEFT
+                        </button>
+
+                        <button
+                            class="gate-choice attack-choice"
+                            type="button"
+                            data-gate="center"
+                        >
+                            CENTER
+                        </button>
+
+                        <button
+                            class="gate-choice attack-choice"
+                            type="button"
+                            data-gate="right"
+                        >
+                            RIGHT
+                        </button>
+
+                    </div>
+
+                    <p class="selected-info">
+
+                        攻撃：
+
+                        <strong id="selected-attack">
+                            未選択
+                        </strong>
+
+                    </p>
+
+                </section>
+
+
+                <!-- GUARD -->
+
+                <section class="action-panel guard-panel">
+
+                    <p class="area-label">
+                        GUARD
+                    </p>
+
+                    <h2>
+                        どこを守る？
+                    </h2>
+
+
+                    <div
+                        id="guard-buttons"
+                        class="gate-choice-row"
+                    >
+
+                        <button
+                            class="gate-choice guard-choice"
+                            type="button"
+                            data-gate="left"
+                        >
+                            LEFT
+                        </button>
+
+                        <button
+                            class="gate-choice guard-choice"
+                            type="button"
+                            data-gate="center"
+                        >
+                            CENTER
+                        </button>
+
+                        <button
+                            class="gate-choice guard-choice"
+                            type="button"
+                            data-gate="right"
+                        >
+                            RIGHT
+                        </button>
+
+                    </div>
+
+
+                    <p class="selected-info">
+
+                        防御：
+
+                        <strong id="selected-guard">
+                            未選択
+                        </strong>
+
+                    </p>
+
+                </section>
+
+
+                <!-- CONFIRM -->
+
+                <button
+                    id="confirm-plan-button"
+                    class="confirm-plan-button"
+                    type="button"
+                    disabled
+                >
+                    この作戦でいく
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             RESULT SCREEN
+        ========================== -->
+
+        <section
+            id="result-screen"
+            class="screen result-screen"
+            hidden
+        >
+
+            <div class="result-content">
+
+                <p class="area-label">
+                    FINAL RESULT
+                </p>
+
+                <h2 id="result-title">
+                    YOU WIN!
+                </h2>
+
+
+                <!-- FINAL SCORE -->
+
+                <div class="final-score">
+
+                    <div class="final-score-item">
+
+                        <span>
+                            YOU
+                        </span>
+
+                        <strong id="result-player-score">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="final-score-separator">
+                        -
+                    </div>
+
+
+                    <div class="final-score-item">
+
+                        <span>
+                            CPU
+                        </span>
+
+                        <strong id="result-cpu-score">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PLAY STYLE -->
+
+                <section class="play-style-box">
+
+                    <p class="result-label">
+                        PLAY STYLE
+                    </p>
+
+                    <h3 id="result-play-style">
+                        COUNTER MASTER
+                    </h3>
+
+                    <p id="result-play-style-description">
+                        攻撃と防御の両方で、
+                        CPUの作戦を読み切りました。
+                    </p>
+
+                </section>
+
+
+                <!-- CPU ANALYSIS -->
+
+                <section class="cpu-analysis-box">
+
+                    <p class="result-label">
+                        CPU ANALYSIS
+                    </p>
+
+                    <h3>
+                        CPUから見たあなた
+                    </h3>
+
+                    <div id="cpu-analysis">
+
+                        <p>
+                            対戦データを分析しています。
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <p
+                    id="result-message"
+                    class="result-message"
+                >
+                    7ROUND、おつかれさまでした。
+                </p>
+
+
+                <div class="result-buttons">
+
+                    <button
+                        id="retry-button"
+                        class="retry-button"
+                        type="button"
+                    >
+                        もう一度対戦する
+                    </button>
+
+                    <button
+                        id="title-button"
+                        class="title-button"
+                        type="button"
+                    >
+                        タイトルへ戻る
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <script
+        src="{% static 'game/js/game.js' %}"
+        defer
+    ></script>
+
+</body>
+
+</html>
