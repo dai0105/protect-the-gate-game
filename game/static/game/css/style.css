@@ -1788,7 +1788,6 @@ h3 {
 
 
 /* スマホ */
-
 @media (max-width: 767px) {
 
     .game-ad-pc {
@@ -1797,21 +1796,24 @@ h3 {
 
     .game-ad-sp {
         display: block;
-        position: relative;
-        left: 50%;
-        width: 100vw;
-        margin: 28px 0 40px;
-        transform: translateX(-50%);
+        width: 100%;
+        margin: 28px auto 40px;
+        padding: 0;
         text-align: center;
         overflow: visible;
+        box-sizing: border-box;
     }
 
     .game-ad-sp .game-ad-container {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 100%;
+        width: 320px;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0;
         overflow: visible;
+        box-sizing: border-box;
     }
 
 }
