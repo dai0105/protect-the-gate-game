@@ -1750,3 +1750,53 @@ h3 {
     }
 
 }
+
+/* =========================
+   GAME AD
+========================= */
+
+.game-ad {
+    width: 100%;
+    margin: 28px auto 40px;
+    text-align: center;
+}
+
+.game-ad-label {
+    margin: 0 0 8px;
+    color: #888;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+}
+
+.game-ad-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+
+/* PC */
+
+.game-ad-pc {
+    display: block;
+}
+
+.game-ad-sp {
+    display: none;
+}
+
+
+/* スマホ */
+
+@media (max-width: 767px) {
+
+    .game-ad-pc {
+        display: none;
+    }
+
+    .game-ad-sp {
+        display: block;
+    }
+
+}

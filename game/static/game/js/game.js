@@ -2579,3 +2579,4 @@ nextRoundButton.addEventListener(
 showScreen(
     SCREEN_NAMES.TITLE
 );
+
